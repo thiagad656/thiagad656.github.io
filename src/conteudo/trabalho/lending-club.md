@@ -22,6 +22,14 @@ links:
     url: https://github.com/thiagad656/lending-club-analytics
   - texto: Metodologia
     url: https://github.com/thiagad656/lending-club-analytics/blob/main/docs/financial_methodology.md
+# Pitch em vídeo, logo depois do lide.
+video:
+  youtubeId: u18NKglshbk
+  titulo: Lending Club Analytics, pitch executivo em inglês
+  legenda: Pitch executivo em inglês, 5 min 20 s.
+  outraVersao:
+    texto: Versão em português (12 min)
+    url: https://youtu.be/U1-fgg8Igsg
 # Quando tiver um print ou GIF do dashboard, descomente e ajuste:
 # imagem:
 #   src: /img/lending-club-dashboard.png

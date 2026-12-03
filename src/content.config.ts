@@ -11,6 +11,14 @@ const fonte = z.object({
 
 const fontes = z.record(z.string(), fonte).default({});
 
+// Vídeo do YouTube (não listado). `outraVersao` vira um link abaixo da legenda.
+const video = z.object({
+  youtubeId: z.string(),
+  titulo: z.string(),
+  legenda: z.string(),
+  outraVersao: z.object({ texto: z.string(), url: z.string() }).optional(),
+});
+
 const perfil = defineCollection({
   loader: file('src/conteudo/perfil.yaml'),
   schema: z.object({
@@ -22,13 +30,7 @@ const perfil = defineCollection({
     email: z.string().default(''),
     linkedin: z.string().default(''),
     github: z.string().default(''),
-    video: z
-      .object({
-        youtubeId: z.string(),
-        titulo: z.string(),
-        legenda: z.string(),
-      })
-      .optional(),
+    video: video.optional(),
   }),
 });
 
@@ -44,6 +46,7 @@ const trabalho = defineCollection({
     stack: z.array(z.string()),
     links: z.array(z.object({ texto: z.string(), url: z.string() })).default([]),
     imagem: z.object({ src: z.string(), alt: z.string() }).optional(),
+    video: video.optional(),
     fontes,
     rascunho: z.boolean().default(false),
   }),
